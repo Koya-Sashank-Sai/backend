@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Data Manager - Staff Login</title>
+    <link rel="stylesheet" href="styles.css"> </head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="school_logo.png" alt="School Logo" class="school-logo">
+        </div>
+    </header>
+
+    <div class="login-container">
+        <h2>School Staff Login</h2>
+        <form id="login-form">
+            <div class="input-group">
+                <label for="school_code">School Code</label>
+                <input type="text" id="school_code" name="school_code" required>
+            </div>
+            <div class="input-group">
+                <label for="area_pincode">Area Pin Code</label>
+                <input type="text" id="area_pincode" name="area_pincode" required>
+            </div>
+            <div class="input-group">
+                <label for="email">School Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <a href="#" id="forgot-password" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn primary">Login</button>
+            <p class="signup-prompt">
+                Don't have an account? <a href="#" id="staff-signup-link">Sign Up</a>
+            </p>
+        </form>
+    </div>
+
+    <div id="forgot-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Forgot Password</h3>
+            <p>Please check your registered school email for the 6-digit code.</p>
+            <form id="forgot-form">
+                <div class="input-group">
+                    <label for="six_digit_code">6-Digit Code</label>
+                    <input type="text" id="six_digit_code" name="six_digit_code" maxlength="6" required>
+                </div>
+                <button type="submit" class="btn primary">Verify Code</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Basic JavaScript for modal functionality
+        const forgotLink = document.getElementById('forgot-password');
+        const modal = document.getElementById('forgot-modal');
+        const closeBtn = document.querySelector('.close-btn');
+
+        forgotLink.onclick = function() {
+            modal.style.display = "block";
+            // In a real application, this is where you'd trigger the email sending function
+            alert("Sending 6-digit code to your school email...");
+        }
+
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html> 
+ 
